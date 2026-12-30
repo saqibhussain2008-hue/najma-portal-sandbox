@@ -1,5 +1,15 @@
 import type { TutorProfile } from "../components/TutorDirectoryClient";
 
+function makeAvatar(label: string, bg: string, fg = "#ffffff") {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">
+    <rect width="160" height="160" rx="80" fill="${bg}"/>
+    <circle cx="80" cy="60" r="28" fill="${fg}" fill-opacity="0.92"/>
+    <path d="M28 144c8-28 28-44 52-44s44 16 52 44" fill="${fg}" fill-opacity="0.92"/>
+    <text x="80" y="152" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="${fg}">${label}</text>
+  </svg>`;
+  return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
+}
+
 export const SEED_TUTORS: TutorProfile[] = [
   {
     id: "seed-1",
@@ -7,7 +17,7 @@ export const SEED_TUTORS: TutorProfile[] = [
     subject: "Mathematics (IB & A-Level)",
     hourly_rate: "$35.00",
     bio: "Calculus, Algebra, Vectors, and IB/A-Level past-paper mastery with structured weekly drills.",
-    avatar_url: "https://api.dicebear.com/9.x/initials/svg?seed=Ayesha+Khan",
+    avatar_url: makeAvatar("MATH", "#4f46e5"),
     rating: 4.9,
     reviews_count: 64,
     experience_years: 8,
@@ -20,7 +30,7 @@ export const SEED_TUTORS: TutorProfile[] = [
     subject: "Physics & Calculus",
     hourly_rate: "$38.00",
     bio: "Mechanics, electromagnetism, circuits, and visual problem-solving sessions.",
-    avatar_url: "https://api.dicebear.com/9.x/initials/svg?seed=Tariq+Mahmood",
+    avatar_url: makeAvatar("PHYS", "#0f766e"),
     rating: 4.8,
     reviews_count: 42,
     experience_years: 6,
@@ -33,7 +43,7 @@ export const SEED_TUTORS: TutorProfile[] = [
     subject: "Computer Science",
     hourly_rate: "$42.00",
     bio: "Python, algorithms, data structures, SQL, and hands-on coding projects.",
-    avatar_url: "https://api.dicebear.com/9.x/initials/svg?seed=Sara+Al-Mansoor",
+    avatar_url: makeAvatar("CS", "#1d4ed8"),
     rating: 4.9,
     reviews_count: 51,
     experience_years: 5,
@@ -46,7 +56,7 @@ export const SEED_TUTORS: TutorProfile[] = [
     subject: "Quran & Tajweed",
     hourly_rate: "$28.00",
     bio: "Makharij correction, Tajweed rules, Hifz revision, and calm recitation coaching.",
-    avatar_url: "https://api.dicebear.com/9.x/initials/svg?seed=Bilal+Siddiqui",
+    avatar_url: makeAvatar("QURAN", "#15803d"),
     rating: 5.0,
     reviews_count: 88,
     experience_years: 12,
@@ -59,7 +69,7 @@ export const SEED_TUTORS: TutorProfile[] = [
     subject: "Arabic",
     hourly_rate: "$32.00",
     bio: "Modern Standard Arabic, grammar foundations, and conversational fluency.",
-    avatar_url: "https://api.dicebear.com/9.x/initials/svg?seed=Nadia+Haddad",
+    avatar_url: makeAvatar("ARABIC", "#b45309"),
     rating: 4.8,
     reviews_count: 37,
     experience_years: 7,
@@ -72,7 +82,7 @@ export const SEED_TUTORS: TutorProfile[] = [
     subject: "IELTS Prep",
     hourly_rate: "$40.00",
     bio: "Academic & General IELTS speaking mocks, Task 1/2 writing feedback, and Band 8+ strategy.",
-    avatar_url: "https://api.dicebear.com/9.x/initials/svg?seed=James+Whitaker",
+    avatar_url: makeAvatar("IELTS", "#7c3aed"),
     rating: 4.9,
     reviews_count: 73,
     experience_years: 9,
@@ -85,7 +95,7 @@ export const SEED_TUTORS: TutorProfile[] = [
     subject: "Chemistry",
     hourly_rate: "$34.00",
     bio: "Organic mechanisms, stoichiometry, equilibrium, and lab exam prep.",
-    avatar_url: "https://api.dicebear.com/9.x/initials/svg?seed=Hina+Raza",
+    avatar_url: makeAvatar("CHEM", "#be123c"),
     rating: 4.7,
     reviews_count: 29,
     experience_years: 5,
@@ -98,7 +108,7 @@ export const SEED_TUTORS: TutorProfile[] = [
     subject: "Economics",
     hourly_rate: "$36.00",
     bio: "Micro & Macro diagrams, elasticity, policy evaluation, and structured essays.",
-    avatar_url: "https://api.dicebear.com/9.x/initials/svg?seed=Omar+Farooq",
+    avatar_url: makeAvatar("ECON", "#0369a1"),
     rating: 4.8,
     reviews_count: 33,
     experience_years: 6,
@@ -111,7 +121,7 @@ export const SEED_TUTORS: TutorProfile[] = [
     subject: "Biology",
     hourly_rate: "$33.00",
     bio: "Cell biology, genetics, physiology, and high-yield marking-scheme drills.",
-    avatar_url: "https://api.dicebear.com/9.x/initials/svg?seed=Priya+Nair",
+    avatar_url: makeAvatar("BIO", "#047857"),
     rating: 4.7,
     reviews_count: 26,
     experience_years: 4,
@@ -124,7 +134,7 @@ export const SEED_TUTORS: TutorProfile[] = [
     subject: "English Literature",
     hourly_rate: "$30.00",
     bio: "Textual analysis, thematic essays, poetry commentary, and timed writing.",
-    avatar_url: "https://api.dicebear.com/9.x/initials/svg?seed=Zainab+Tariq",
+    avatar_url: makeAvatar("ENG", "#9333ea"),
     rating: 4.8,
     reviews_count: 31,
     experience_years: 5,
@@ -137,7 +147,7 @@ export const SEED_TUTORS: TutorProfile[] = [
     subject: "Quran & Tafsir",
     hourly_rate: "$30.00",
     bio: "Guided recitation, foundational Tafsir, and daily memorization accountability.",
-    avatar_url: "https://api.dicebear.com/9.x/initials/svg?seed=Yusuf+Al-Hashimi",
+    avatar_url: makeAvatar("TAFSIR", "#166534"),
     rating: 4.9,
     reviews_count: 47,
     experience_years: 10,
@@ -150,7 +160,7 @@ export const SEED_TUTORS: TutorProfile[] = [
     subject: "Arabic Conversation",
     hourly_rate: "$34.00",
     bio: "Practical speaking, listening drills, and Levantine + MSA phrasing.",
-    avatar_url: "https://api.dicebear.com/9.x/initials/svg?seed=Layla+Darwish",
+    avatar_url: makeAvatar("ARABIC", "#c2410c"),
     rating: 4.8,
     reviews_count: 35,
     experience_years: 6,
@@ -163,7 +173,7 @@ export const SEED_TUTORS: TutorProfile[] = [
     subject: "Computer Science",
     hourly_rate: "$45.00",
     bio: "TypeScript, Next.js, SQL, Git workflows, and technical interview prep.",
-    avatar_url: "https://api.dicebear.com/9.x/initials/svg?seed=Daniel+Park",
+    avatar_url: makeAvatar("DEV", "#1e40af"),
     rating: 4.9,
     reviews_count: 58,
     experience_years: 7,
@@ -176,7 +186,7 @@ export const SEED_TUTORS: TutorProfile[] = [
     subject: "IELTS Coaching",
     hourly_rate: "$37.00",
     bio: "Listening traps, reading pacing, vocabulary building, and full mock reviews.",
-    avatar_url: "https://api.dicebear.com/9.x/initials/svg?seed=Mariam+El-Sayed",
+    avatar_url: makeAvatar("IELTS", "#6d28d9"),
     rating: 4.8,
     reviews_count: 44,
     experience_years: 6,
@@ -189,7 +199,7 @@ export const SEED_TUTORS: TutorProfile[] = [
     subject: "Statistics & Probability",
     hourly_rate: "$35.00",
     bio: "Distributions, hypothesis testing, regression, and AP/IB Statistics prep.",
-    avatar_url: "https://api.dicebear.com/9.x/initials/svg?seed=Kamran+Mirza",
+    avatar_url: makeAvatar("STATS", "#0e7490"),
     rating: 4.7,
     reviews_count: 22,
     experience_years: 5,
