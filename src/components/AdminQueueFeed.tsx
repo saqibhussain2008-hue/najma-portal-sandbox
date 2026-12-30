@@ -2,6 +2,7 @@ import { CheckCircle2, XCircle, FileText } from "lucide-react";
 import { createClient } from "../lib/supabase/server";
 import { reviewBooking } from "../actions/admin";
 import { DEMO_BOOKINGS, type PortalBooking } from "../lib/demo-data";
+import { ActionButton } from "./ActionButton";
 
 async function approveAction(formData: FormData) {
   "use server";
@@ -110,21 +111,21 @@ export async function AdminQueueFeed() {
                       <div className="inline-flex items-center gap-2">
                         <form action={approveAction}>
                           <input type="hidden" name="bookingId" value={item.id} />
-                          <button
-                            type="submit"
+                          <ActionButton
+                            pendingText="Approving..."
                             className="inline-flex items-center gap-1 rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-700"
                           >
                             <CheckCircle2 className="h-3.5 w-3.5" /> Approve
-                          </button>
+                          </ActionButton>
                         </form>
                         <form action={rejectAction}>
                           <input type="hidden" name="bookingId" value={item.id} />
-                          <button
-                            type="submit"
+                          <ActionButton
+                            pendingText="Rejecting..."
                             className="inline-flex items-center gap-1 rounded-lg border border-red-200 bg-red-50 px-3 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-100"
                           >
                             <XCircle className="h-3.5 w-3.5" /> Reject
-                          </button>
+                          </ActionButton>
                         </form>
                       </div>
                     )}
