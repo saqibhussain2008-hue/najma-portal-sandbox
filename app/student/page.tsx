@@ -4,7 +4,7 @@ import { createClient } from "../../src/lib/supabase/server";
 import { createBookingFromForm } from "../../src/actions/booking";
 import { DEMO_BOOKINGS, type PortalBooking } from "../../src/lib/demo-data";
 
-export const dynamic = "force-dynamic";
+
 
 const tutors = [
   { id: 1, name: "Dr. Ayesha Khan", subject: "Mathematics", rate: "$35/hr", rating: 4.9, nextSlot: "Thu, 5:00 PM" },
