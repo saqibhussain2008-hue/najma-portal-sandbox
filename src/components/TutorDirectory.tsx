@@ -1,4 +1,5 @@
 import { createClient } from "../lib/supabase/server";
+import { SEED_TUTORS } from "../lib/seed-tutors";
 import { TutorDirectoryClient, type TutorProfile } from "./TutorDirectoryClient";
 
 export async function TutorDirectory({ title = "Available Tutors" }: { title?: string }) {
@@ -13,7 +14,7 @@ export async function TutorDirectory({ title = "Available Tutors" }: { title?: s
       )
       .order("rating", { ascending: false });
 
-    if (data) {
+    if (data && data.length > 0) {
       tutors = data.map((row) => ({
         id: String(row.id),
         full_name: String(row.full_name ?? "Tutor"),
@@ -29,8 +30,13 @@ export async function TutorDirectory({ title = "Available Tutors" }: { title?: s
       }));
     }
   } catch {
-    // Graceful empty fallback if DB fetch fails
+    // Fallback below
   }
 
-  return <TutorDirectoryClient tutors={tutors} title={title} />;
+  return (
+    <TutorDirectoryClient
+      tutors={tutors.length > 0 ? tutors : SEED_TUTORS}
+      title={title}
+    />
+  );
 }
