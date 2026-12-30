@@ -3,7 +3,7 @@ import { ArrowLeft, Calendar, DollarSign, Users, Video } from "lucide-react";
 import { createClient } from "../../src/lib/supabase/server";
 import { DEMO_BOOKINGS, type PortalBooking } from "../../src/lib/demo-data";
 
-export const dynamic = "force-dynamic";
+
 
 export default async function TutorPortalPage() {
   let liveBookings: PortalBooking[] = [];
