@@ -2,20 +2,76 @@
 
 import { useState, useTransition } from "react";
 import { UserPlus } from "lucide-react";
+import { createClient } from "@supabase/supabase-js";
 import { createTutorAction } from "../actions/tutors";
+
+function getBrowserSupabase() {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
+  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim();
+  if (!url || !key) return null;
+  return createClient(url, key);
+}
 
 export function AddTutorForm() {
   const [isPending, startTransition] = useTransition();
   const [status, setStatus] = useState<{ type: "ok" | "err"; text: string } | null>(null);
 
-  function handleSubmit(formData: FormData) {
+  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const formData = new FormData(form);
     setStatus(null);
+
     startTransition(async () => {
-      const res = await createTutorAction(formData);
-      if (res.ok) {
-        setStatus({ type: "ok", text: `Added ${res.tutor.full_name} to tutors.` });
-      } else {
-        setStatus({ type: "err", text: res.error || "Could not add tutor." });
+      try {
+        const photo = formData.get("photo") as File | null;
+        let avatarUrl = "";
+
+        if (photo && photo.size > 0) {
+          if (photo.size > 3 * 1024 * 1024) {
+            setStatus({ type: "err", text: "Photo 3MB se chhoti rakhein." });
+            return;
+          }
+
+          const sb = getBrowserSupabase();
+          if (sb) {
+            const ext = (photo.name.split(".").pop() || "jpg")
+              .toLowerCase()
+              .replace(/[^a-z0-9]/g, "");
+            const path = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+            const { error: upErr } = await sb.storage
+              .from("tutor-avatars")
+              .upload(path, photo, { contentType: photo.type || "image/jpeg", upsert: false });
+
+            if (!upErr) {
+              const { data } = sb.storage.from("tutor-avatars").getPublicUrl(path);
+              avatarUrl = data.publicUrl;
+            } else {
+              setStatus({
+                type: "err",
+                text: `Storage upload failed (${upErr.message}). Saving tutor without custom photo...`,
+              });
+            }
+          }
+        }
+
+        const payload = new FormData();
+        payload.set("full_name", String(formData.get("full_name") ?? ""));
+        payload.set("subject", String(formData.get("subject") ?? ""));
+        payload.set("hourly_rate", String(formData.get("hourly_rate") ?? "$30.00"));
+        payload.set("bio", String(formData.get("bio") ?? ""));
+        payload.set("avatar_url", avatarUrl);
+
+        const res = await createTutorAction(payload);
+        if (res.ok) {
+          form.reset();
+          setStatus({ type: "ok", text: `Added ${res.tutor.full_name}.` });
+        } else {
+          setStatus({ type: "err", text: res.error || "Could not add tutor." });
+        }
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : "Unexpected error while saving.";
+        setStatus({ type: "err", text: msg });
       }
     });
   }
@@ -26,7 +82,7 @@ export function AddTutorForm() {
         <UserPlus className="h-5 w-5 text-indigo-600" />
         Add Tutor Profile
       </h2>
-      <form action={handleSubmit} className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+      <form onSubmit={handleSubmit} className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
         <input
           name="full_name"
           required
