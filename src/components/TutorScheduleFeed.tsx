@@ -1,6 +1,7 @@
-import { Calendar, DollarSign, Users, Video } from "lucide-react";
+import { Calendar, DollarSign, Users } from "lucide-react";
 import { createClient } from "../lib/supabase/server";
 import { DEMO_BOOKINGS, type PortalBooking } from "../lib/demo-data";
+import { StartClassModal } from "./StartClassModal";
 
 export async function TutorScheduleFeed() {
   let liveBookings: PortalBooking[] = [];
@@ -110,9 +111,12 @@ export async function TutorScheduleFeed() {
                     </span>
                   </td>
                   <td className="px-5 py-4 text-right">
-                    <span className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white">
-                      <Video className="h-3.5 w-3.5" /> Start Class
-                    </span>
+                    <StartClassModal
+                      bookingCode={s.booking_code}
+                      studentName={s.student_name}
+                      tutorName={s.tutor_name}
+                      subject={s.subject}
+                    />
                   </td>
                 </tr>
               ))}
