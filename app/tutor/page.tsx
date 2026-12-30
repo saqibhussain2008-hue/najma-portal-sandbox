@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { ArrowLeft, Calendar, DollarSign, Users, Video } from "lucide-react";
+import { ArrowLeft, Calendar, DollarSign, Users } from "lucide-react";
 import { createClient } from "../../src/lib/supabase/server";
 import { DEMO_BOOKINGS, type PortalBooking } from "../../src/lib/demo-data";
+import { StartClassModal } from "../../src/components/StartClassModal";
 
 export const dynamic = "force-dynamic";
 
@@ -117,7 +118,9 @@ export default async function TutorPortalPage() {
                     <td className="px-5 py-4 font-medium">{s.student_name}</td>
                     <td className="px-5 py-4 text-slate-600">{s.tutor_name}</td>
                     <td className="px-5 py-4 text-slate-600">{s.subject}</td>
-                    <td className="px-5 py-4 text-slate-600">{s.session_date} · {s.session_time}</td>
+                    <td className="px-5 py-4 text-slate-600">
+                      {s.session_date} · {s.session_time}
+                    </td>
                     <td className="px-5 py-4">
                       <span
                         className={`rounded-full px-2.5 py-1 text-xs font-semibold ${
@@ -130,9 +133,11 @@ export default async function TutorPortalPage() {
                       </span>
                     </td>
                     <td className="px-5 py-4 text-right">
-                      <span className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white">
-                        <Video className="h-3.5 w-3.5" /> Start Class
-                      </span>
+                      <StartClassModal
+                        bookingCode={s.booking_code}
+                        studentName={s.student_name}
+                        subject={s.subject}
+                      />
                     </td>
                   </tr>
                 ))}
