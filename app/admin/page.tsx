@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { Suspense } from "react";
-import { ArrowLeft, ShieldCheck } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
+import { AddTutorForm } from "../../src/components/AddTutorForm";
+import { TutorDirectory } from "../../src/components/TutorDirectory";
 import { AdminQueueFeed } from "../../src/components/AdminQueueFeed";
 
 export default function AdminPortalPage() {
@@ -13,25 +15,43 @@ export default function AdminPortalPage() {
               <ArrowLeft className="h-5 w-5" />
             </Link>
             <div>
-              <h1 className="flex items-center gap-2 text-xl font-bold text-slate-900">
-                <ShieldCheck className="h-5 w-5 text-indigo-600" />
-                Admin Approval Queue
-              </h1>
-              <p className="text-xs text-slate-500">Live rows can be approved/rejected; Demo rows are read-only</p>
+              <h1 className="text-xl font-bold text-slate-900">Admin Portal</h1>
+              <p className="text-xs text-slate-500">
+                Manage tutor profiles & review live bookings
+              </p>
             </div>
           </div>
           <nav className="flex gap-4 text-sm font-medium text-slate-600">
-            <Link href="/student" className="hover:text-indigo-700">Student View</Link>
-            <Link href="/tutor" className="hover:text-indigo-700">Tutor View</Link>
+            <Link href="/student" className="hover:text-indigo-700">
+              Student View
+            </Link>
+            <Link href="/tutor" className="hover:text-indigo-700">
+              Tutor View
+            </Link>
           </nav>
         </div>
       </header>
 
-      <main className="mx-auto max-w-6xl space-y-8 px-6 py-10">
+      <main className="mx-auto max-w-6xl space-y-10 px-6 py-10">
+        {/* 1. Add Tutor Profile Form (Client Component) */}
+        <AddTutorForm />
+
+        {/* 2. Registered Tutors Directory (Server Component in Suspense) */}
         <Suspense
           fallback={
             <div className="rounded-xl border border-slate-200 bg-white p-6 text-sm text-slate-500">
-              Loading admin queue...
+              Loading tutor directory...
+            </div>
+          }
+        >
+          <TutorDirectory title="Registered Tutors" />
+        </Suspense>
+
+        {/* 3. Bookings & Receipt Approval Queue (Server Component in Suspense) */}
+        <Suspense
+          fallback={
+            <div className="rounded-xl border border-slate-200 bg-white p-6 text-sm text-slate-500">
+              Loading approval queue...
             </div>
           }
         >
