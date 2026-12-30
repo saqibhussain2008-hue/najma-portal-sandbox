@@ -1,14 +1,26 @@
-'use server';
+"use server";
 
-import { createClient } from '../lib/supabase/server';
+import { revalidatePath } from "next/cache";
+import { createClient } from "../lib/supabase/server";
 
-export async function getReceiptSignedUrl(receiptPath: string) {
+export async function reviewBooking(
+  bookingId: string,
+  decision: "Confirmed" | "Rejected"
+) {
   const supabase = await createClient();
-  const { data, error } = await supabase.storage
-    .from('receipts')
-    .createSignedUrl(receiptPath, 60 * 5);
-  if (error || !data?.signedUrl) {
-    return { ok: false, error: 'Unable to generate receipt preview link.' };
+
+  const { error } = await supabase
+    .from("bookings")
+    .update({ status: decision })
+    .eq("id", bookingId);
+
+  if (error) {
+    return { ok: false as const, error: error.message };
   }
-  return { ok: true, url: data.signedUrl };
+
+  revalidatePath("/admin");
+  revalidatePath("/student");
+  revalidatePath("/tutor");
+
+  return { ok: true as const };
 }
