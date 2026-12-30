@@ -4,7 +4,7 @@ import { createClient } from "../../src/lib/supabase/server";
 import { reviewBooking } from "../../src/actions/admin";
 import { DEMO_BOOKINGS, type PortalBooking } from "../../src/lib/demo-data";
 
-export const dynamic = "force-dynamic";
+
 
 async function approveAction(formData: FormData) {
   "use server";
