@@ -202,7 +202,7 @@ export function TutorDirectory({
                 <div>
                   <span className="text-lg font-bold text-slate-900">
                     {tutor.currencySymbol}
-                    {tutor.hourlyRate}
+                    {(Number.isFinite(Number(tutor.hourlyRate)) && Number(tutor.hourlyRate) > 0 ? Number(tutor.hourlyRate) : 25)}
                   </span>
                   <span className="text-xs text-slate-500"> / hr</span>
                 </div>
