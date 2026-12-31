@@ -36,8 +36,8 @@ function LoginForm() {
       return;
     }
 
-    router.push(nextPath);
-    router.refresh();
+    window.location.href = nextPath;
+    
   }
 
   return (
