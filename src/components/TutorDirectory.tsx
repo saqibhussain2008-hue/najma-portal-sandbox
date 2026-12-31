@@ -2,6 +2,14 @@ import { createClient } from "../lib/supabase/server";
 import { SEED_TUTORS } from "../lib/seed-tutors";
 import { TutorDirectoryClient, type TutorProfile } from "./TutorDirectoryClient";
 
+function formatHourlyRate(raw: unknown): string {
+  const str = String(raw ?? "$30.00").trim();
+  if (!str) return "$30.00";
+  if (str.startsWith("$") || /[a-zA-Z]/.test(str)) return str;
+  const num = Number(str);
+  return Number.isFinite(num) ? `$${num.toFixed(2)}` : `$${str}`;
+}
+
 export async function TutorDirectory({ title = "Available Tutors" }: { title?: string }) {
   let dbTutors: TutorProfile[] = [];
 
@@ -29,12 +37,12 @@ export async function TutorDirectory({ title = "Available Tutors" }: { title?: s
           id: String(row.id),
           full_name: name,
           subject: String(row.subject ?? "General"),
-          hourly_rate: String(row.hourly_rate ?? "$30.00"),
+          hourly_rate: formatHourlyRate(row.hourly_rate),
           bio: String(row.bio ?? ""),
           avatar_url: dbAvatar && !isBlockedUrl ? dbAvatar : fallbackAvatar,
-          rating: Number(row.rating ?? 4.8),
-          reviews_count: Number(row.reviews_count ?? 24),
-          experience_years: Number(row.experience_years ?? 5),
+          rating: Number(row.rating ?? 0),
+          reviews_count: Number(row.reviews_count ?? 0),
+          experience_years: Number(row.experience_years ?? 0),
           languages: String(row.languages ?? "English, Urdu"),
           availability: String(row.availability ?? "Mon–Fri · 4:00 PM – 9:00 PM"),
         };
