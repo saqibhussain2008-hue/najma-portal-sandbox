@@ -7,13 +7,15 @@ import type { TutorRecord } from "../types/tutor";
 type FilterOption = "all" | "live" | "demo";
 
 interface TutorDirectoryProps {
-  tutors: TutorRecord[];
+  tutors?: TutorRecord[];
   brandName?: string;
+  title?: string;
 }
 
 export function TutorDirectory({
-  tutors,
+  tutors = [],
   brandName = "GS Tutor",
+  title = "Browse Tutors",
 }: TutorDirectoryProps) {
   const [sourceFilter, setSourceFilter] = useState<FilterOption>("all");
   const [searchQuery, setSearchQuery] = useState("");
@@ -60,7 +62,7 @@ export function TutorDirectory({
             {brandName} Directory
           </p>
           <h1 className="mt-1 text-3xl font-bold tracking-tight text-slate-900">
-            Browse Tutors
+            {title}
           </h1>
           <p className="mt-1 text-sm text-slate-500">
             Filter between live Supabase records and seeded demo profiles.
