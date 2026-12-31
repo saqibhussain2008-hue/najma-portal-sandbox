@@ -43,7 +43,7 @@ function LoginForm() {
   return (
     <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
       <div className="mb-6">
-        <p className="text-xs font-semibold uppercase tracking-wide text-indigo-600">
+        <p className="text-xs font-semibold uppercase tracking-wide text-[#ea8a24]">
           {BRAND_CONFIG.heroBadge}
         </p>
         <h1 className="mt-1 text-2xl font-bold text-slate-900">
@@ -65,7 +65,7 @@ function LoginForm() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="admin@najmansons.com"
-            className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none"
+            className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#ea8a24] focus:outline-none"
           />
         </div>
 
@@ -79,7 +79,7 @@ function LoginForm() {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             placeholder="••••••••"
-            className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none"
+            className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#ea8a24] focus:outline-none"
           />
         </div>
 
@@ -92,7 +92,7 @@ function LoginForm() {
         <button
           type="submit"
           disabled={loading}
-          className="w-full cursor-pointer rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-700 disabled:opacity-60"
+          className="w-full cursor-pointer rounded-lg bg-[#ea8a24] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#ea8a24] disabled:opacity-60"
         >
           {loading ? "Signing in..." : "Sign In"}
         </button>

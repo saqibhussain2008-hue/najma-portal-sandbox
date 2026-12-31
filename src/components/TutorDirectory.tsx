@@ -14,7 +14,7 @@ interface TutorDirectoryProps {
 
 export function TutorDirectory({
   tutors = [],
-  brandName = "GS Tutor",
+  brandName = "NajmanSons",
   title = "Browse Tutors",
 }: TutorDirectoryProps) {
   const [sourceFilter, setSourceFilter] = useState<FilterOption>("all");
@@ -58,7 +58,7 @@ export function TutorDirectory({
       {/* Header */}
       <div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-indigo-600">
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#ea8a24]">
             {brandName} Directory
           </p>
           <h1 className="mt-1 text-3xl font-bold tracking-tight text-slate-900">
@@ -76,7 +76,7 @@ export function TutorDirectory({
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search by name or subject..."
-            className="w-full rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+            className="w-full rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#ea8a24] focus:outline-none focus:ring-2 focus:ring-[#ea8a24]/20"
           />
         </div>
       </div>
@@ -166,7 +166,7 @@ export function TutorDirectory({
                       className="h-12 w-12 rounded-full object-cover ring-1 ring-slate-200"
                     />
                   ) : (
-                    <div className="flex h-12 w-12 items-center justify-center rounded-full bg-indigo-50 text-sm font-bold text-indigo-700">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-full bg-indigo-50 text-sm font-bold text-[#ea8a24]">
                       {tutor.name
                         .split(" ")
                         .map((part) => part[0])
@@ -179,7 +179,7 @@ export function TutorDirectory({
                     <h2 className="text-base font-semibold text-slate-900">
                       {tutor.name}
                     </h2>
-                    <p className="text-xs font-medium text-indigo-600">
+                    <p className="text-xs font-medium text-[#ea8a24]">
                       {tutor.subject}
                     </p>
                   </div>
@@ -209,7 +209,7 @@ export function TutorDirectory({
 
                 <Link
                   href={`/book?tutor=${encodeURIComponent(tutor.id)}`}
-                  className="rounded-lg bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-indigo-700"
+                  className="rounded-lg bg-[#ea8a24] px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-[#ea8a24]"
                 >
                   Book Session
                 </Link>

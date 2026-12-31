@@ -79,7 +79,7 @@ export function AddTutorForm() {
   return (
     <section className="rounded-xl border border-slate-200 bg-white p-6">
       <h2 className="flex items-center gap-2 text-lg font-bold text-slate-900">
-        <UserPlus className="h-5 w-5 text-indigo-600" />
+        <UserPlus className="h-5 w-5 text-[#ea8a24]" />
         Add Tutor Profile
       </h2>
       <form onSubmit={handleSubmit} className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
@@ -110,7 +110,7 @@ export function AddTutorForm() {
         <button
           type="submit"
           disabled={isPending}
-          className="cursor-pointer rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-60"
+          className="cursor-pointer rounded-lg bg-[#ea8a24] px-4 py-2 text-sm font-semibold text-white hover:bg-[#ea8a24] disabled:opacity-60"
         >
           {isPending ? "Saving..." : "Add Tutor"}
         </button>

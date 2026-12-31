@@ -1,5 +1,5 @@
 export const BRAND_CONFIG = {
-  name: process.env.NEXT_PUBLIC_BRAND_NAME || "GS Tutor",
+  name: process.env.NEXT_PUBLIC_BRAND_NAME || "NajmanSons",
   shortName: process.env.NEXT_PUBLIC_BRAND_SHORT_NAME || "GS",
   tagline:
     process.env.NEXT_PUBLIC_BRAND_TAGLINE ||
