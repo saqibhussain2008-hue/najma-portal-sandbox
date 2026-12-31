@@ -18,8 +18,8 @@ export default function TutorPortalPage() {
             </div>
           </div>
           <nav className="flex gap-4 text-sm font-medium text-slate-600">
-            <Link href="/student" className="hover:text-indigo-700">Student View</Link>
-            <Link href="/admin" className="hover:text-indigo-700">Admin View</Link>
+            <Link href="/student" className="hover:text-[#ea8a24]">Student View</Link>
+            <Link href="/admin" className="hover:text-[#ea8a24]">Admin View</Link>
           </nav>
         </div>
       </header>

@@ -9,22 +9,22 @@ export default function HomePage() {
       <header className="border-b border-slate-200 bg-white">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
           <Link href="/" className="text-lg font-bold tracking-tight text-slate-900">
-            GS Tutor
+            Najma & Sons
           </Link>
 
           <nav className="flex items-center gap-5 text-sm font-medium text-slate-600">
-            <Link href="/student" className="hover:text-indigo-700">
+            <Link href="/student" className="hover:text-[#ea8a24]">
               Student Portal
             </Link>
-            <Link href="/tutor" className="hover:text-indigo-700">
+            <Link href="/tutor" className="hover:text-[#ea8a24]">
               Tutor Portal
             </Link>
-            <Link href="/admin" className="hover:text-indigo-700">
+            <Link href="/admin" className="hover:text-[#ea8a24]">
               Admin Queue
             </Link>
             <Link
               href="/student"
-              className="rounded-lg bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-indigo-700"
+              className="rounded-lg bg-[#ea8a24] px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-[#ea8a24]"
             >
               Book a Tutor
             </Link>
@@ -46,7 +46,7 @@ export default function HomePage() {
             <div className="mt-6 flex flex-wrap gap-3">
               <Link
                 href="/student"
-                className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-700"
+                className="inline-flex items-center gap-2 rounded-lg bg-[#ea8a24] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#ea8a24]"
               >
                 Explore Student Portal <ArrowRight className="h-4 w-4" />
               </Link>
@@ -67,7 +67,7 @@ export default function HomePage() {
 
           <div className="mt-8 grid gap-4 border-t border-slate-100 pt-6 sm:grid-cols-3">
             <div className="flex items-start gap-3">
-              <CalendarCheck className="mt-0.5 h-5 w-5 shrink-0 text-indigo-600" />
+              <CalendarCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#ea8a24]" />
               <div>
                 <h2 className="text-sm font-semibold text-slate-900">Instant Slot Booking</h2>
                 <p className="text-xs text-slate-500">
