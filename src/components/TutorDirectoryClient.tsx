@@ -74,11 +74,19 @@ export function TutorDirectoryClient({
                   <h3 className="truncate font-bold text-slate-900">{tutor.full_name}</h3>
                   <p className="truncate text-xs font-medium text-indigo-600">{tutor.subject}</p>
                   <div className="mt-1 flex items-center gap-2 text-xs">
-                    <span className="inline-flex items-center gap-1 font-semibold text-amber-600">
-                      <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
-                      {tutor.rating.toFixed(1)}
-                    </span>
-                    <span className="text-slate-400">({tutor.reviews_count} reviews)</span>
+                    {tutor.reviews_count > 0 ? (
+                      <>
+                        <span className="inline-flex items-center gap-1 font-semibold text-amber-600">
+                          <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
+                          {tutor.rating.toFixed(1)}
+                        </span>
+                        <span className="text-slate-400">({tutor.reviews_count} reviews)</span>
+                      </>
+                    ) : (
+                      <span className="rounded-full bg-emerald-50 px-2 py-0.5 font-semibold text-emerald-700">
+                        New Tutor
+                      </span>
+                    )}
                   </div>
                 </div>
               </div>
@@ -96,7 +104,6 @@ export function TutorDirectoryClient({
         </div>
       )}
 
-      {/* Complete Tutor Profile Modal */}
       {selected ? (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-sm"
@@ -123,13 +130,21 @@ export function TutorDirectoryClient({
                   <h3 className="text-xl font-bold text-slate-900">{selected.full_name}</h3>
                   <p className="text-sm font-semibold text-indigo-600">{selected.subject}</p>
                   <div className="mt-1 flex items-center gap-2 text-xs">
-                    <span className="inline-flex items-center gap-1 font-bold text-amber-600">
-                      <Star className="h-4 w-4 fill-amber-400 text-amber-400" />
-                      {selected.rating.toFixed(1)}
-                    </span>
-                    <span className="text-slate-500">
-                      ({selected.reviews_count} verified reviews)
-                    </span>
+                    {selected.reviews_count > 0 ? (
+                      <>
+                        <span className="inline-flex items-center gap-1 font-bold text-amber-600">
+                          <Star className="h-4 w-4 fill-amber-400 text-amber-400" />
+                          {selected.rating.toFixed(1)}
+                        </span>
+                        <span className="text-slate-500">
+                          ({selected.reviews_count} verified reviews)
+                        </span>
+                      </>
+                    ) : (
+                      <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 font-semibold text-emerald-700">
+                        New Tutor · No reviews yet
+                      </span>
+                    )}
                   </div>
                 </div>
               </div>
@@ -146,7 +161,13 @@ export function TutorDirectoryClient({
               <div className="flex items-center gap-2">
                 <Award className="h-4 w-4 text-indigo-600" />
                 <span>
-                  <strong>{selected.experience_years}+ years</strong> teaching experience
+                  {selected.experience_years > 0 ? (
+                    <>
+                      <strong>{selected.experience_years}+ years</strong> teaching experience
+                    </>
+                  ) : (
+                    <span>New instructor</span>
+                  )}
                 </span>
               </div>
               <div className="flex items-center gap-2">
