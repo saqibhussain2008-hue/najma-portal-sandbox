@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { CheckCircle2 } from "lucide-react";
+import { submitBookPageRequest } from "../actions/booking";
 
 interface BookingFormProps {
   tutorName: string;
@@ -22,12 +23,39 @@ export function BookingForm({
   const [date, setDate] = useState("");
   const [time, setTime] = useState("");
   const [receiptName, setReceiptName] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [bookingId, setBookingId] = useState<string | null>(null);
 
-  function handleSubmit(e: React.FormEvent) {
+  const safeRate =
+    Number.isFinite(Number(tutorRate)) && Number(tutorRate) > 0
+      ? Number(tutorRate)
+      : 25;
+
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    const generatedId = `BK-${Math.floor(1000 + Math.random() * 9000)}`;
-    setBookingId(generatedId);
+    setSubmitting(true);
+    setErrorMsg(null);
+
+    const res = await submitBookPageRequest({
+      studentName,
+      studentEmail,
+      tutorName,
+      subject: tutorSubject ?? "General",
+      sessionDate: date,
+      sessionTime: time,
+      amount: `${currencySymbol}${safeRate.toFixed(2)}`,
+      receiptName: receiptName || "uploaded_receipt.png",
+    });
+
+    setSubmitting(false);
+
+    if (!res.ok) {
+      setErrorMsg(res.error ?? "Could not save booking. Please try again.");
+      return;
+    }
+
+    setBookingId(res.bookingCode ?? "BK-LIVE");
   }
 
   if (bookingId) {
@@ -37,7 +65,7 @@ export function BookingForm({
           <CheckCircle2 className="mt-0.5 h-6 w-6 text-emerald-600" />
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-700">
-              Booking Submitted
+              Booking Saved to Live Queue
             </p>
             <h2 className="mt-1 text-2xl font-bold text-[#0f233c]">
               Session Request Confirmed!
@@ -45,7 +73,7 @@ export function BookingForm({
             <p className="mt-1 text-sm text-slate-600">
               Your booking reference is{" "}
               <span className="font-semibold text-[#0f233c]">{bookingId}</span>.
-              Our admin team will verify your payment receipt shortly.
+              It is now visible in the Admin Queue for receipt verification.
             </p>
           </div>
         </div>
@@ -68,17 +96,17 @@ export function BookingForm({
           <div>
             <span className="text-xs text-slate-500">Receipt</span>
             <p className="font-semibold text-[#0f233c]">
-              {receiptName || "Not attached"}
+              {receiptName || "uploaded_receipt.png"}
             </p>
           </div>
         </div>
 
         <div className="mt-6 flex flex-wrap gap-3">
           <Link
-            href="/student"
+            href="/admin"
             className="rounded-full bg-[#0f233c] px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-[#1a3457]"
           >
-            Back to Student Portal
+            View in Admin Queue
           </Link>
           <button
             type="button"
@@ -111,14 +139,18 @@ export function BookingForm({
             <p className="text-xs text-slate-600">{tutorSubject}</p>
           ) : null}
         </div>
-        {Number.isFinite(tutorRate) && (tutorRate ?? 0) > 0 ? (
-          <p className="text-lg font-bold text-[#0f233c]">
-            {currencySymbol}
-            {tutorRate}
-            <span className="text-xs font-normal text-slate-500"> / hr</span>
-          </p>
-        ) : null}
+        <p className="text-lg font-bold text-[#0f233c]">
+          {currencySymbol}
+          {safeRate}
+          <span className="text-xs font-normal text-slate-500"> / hr</span>
+        </p>
       </div>
+
+      {errorMsg ? (
+        <div className="mt-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+          {errorMsg}
+        </div>
+      ) : null}
 
       <form onSubmit={handleSubmit} className="mt-6 grid gap-4 sm:grid-cols-2">
         <div className="flex flex-col gap-1.5">
@@ -190,9 +222,10 @@ export function BookingForm({
         <div className="sm:col-span-2 mt-2 flex flex-wrap items-center gap-3">
           <button
             type="submit"
-            className="rounded-full bg-[#ea8a24] px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-[#d97706]"
+            disabled={submitting}
+            className="rounded-full bg-[#ea8a24] px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-[#d97706] disabled:opacity-60"
           >
-            Submit Booking Request
+            {submitting ? "Submitting..." : "Submit Booking Request"}
           </button>
           <Link
             href="/student"

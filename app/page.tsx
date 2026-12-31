@@ -2,6 +2,19 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { ArrowRight, CalendarCheck, ShieldCheck, Video } from "lucide-react";
 import { TutorDirectory } from "../src/components/TutorDirectory";
+import { getAllTutors } from "../src/lib/tutors-data";
+import { BRAND_CONFIG } from "../src/lib/brand-config";
+
+async function FeaturedTutorsSection() {
+  const tutors = await getAllTutors();
+  return (
+    <TutorDirectory
+      title="Featured Tutors"
+      tutors={tutors}
+      brandName={BRAND_CONFIG.name}
+    />
+  );
+}
 
 export default function HomePage() {
   return (
@@ -103,7 +116,7 @@ export default function HomePage() {
             </div>
           }
         >
-          <TutorDirectory title="Featured Tutors" />
+          <FeaturedTutorsSection />
         </Suspense>
       </main>
     </div>

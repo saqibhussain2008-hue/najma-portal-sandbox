@@ -67,3 +67,38 @@ export async function createBookingFromForm(formData: FormData) {
     receipt_name,
   });
 }
+
+export interface BookPageInput {
+  studentName: string;
+  studentEmail?: string;
+  tutorName: string;
+  subject: string;
+  sessionDate: string;
+  sessionTime: string;
+  amount: string;
+  receiptName: string;
+}
+
+export async function submitBookPageRequest(input: BookPageInput) {
+  const bookingCode = `BK-${Math.floor(1000 + Math.random() * 9000)}`;
+  const supabase = await createClient();
+
+  const { error } = await supabase.from("bookings").insert({
+    booking_code: bookingCode,
+    student_name: input.studentName,
+    tutor_name: input.tutorName,
+    subject: input.subject || "General",
+    session_date: input.sessionDate,
+    session_time: input.sessionTime,
+    amount: input.amount || "$25.00",
+    receipt_name: input.receiptName || "uploaded_receipt.png",
+    status: "Pending Verification",
+  });
+
+  if (error) {
+    return { ok: false, error: error.message };
+  }
+
+  revalidatePath("/admin");
+  return { ok: true, bookingCode };
+}
