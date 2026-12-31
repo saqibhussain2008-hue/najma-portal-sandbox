@@ -48,7 +48,6 @@ export function StudentPortalWorkspace({ tutors }: { tutors: TutorProfile[] }) {
 
   return (
     <div className="space-y-10">
-      {/* Booking Form (All 15+ Tutors + Selected Card Sync) */}
       <div ref={formRef}>
         <section className="rounded-xl border border-slate-200 bg-white p-6">
           <h2 className="text-lg font-bold text-slate-900">
@@ -119,7 +118,6 @@ export function StudentPortalWorkspace({ tutors }: { tutors: TutorProfile[] }) {
         </section>
       </div>
 
-      {/* Tutor Cards Grid */}
       <section className="space-y-4">
         <div className="flex items-center justify-between">
           <h2 className="text-lg font-bold text-slate-900">Available Tutors</h2>
@@ -152,11 +150,19 @@ export function StudentPortalWorkspace({ tutors }: { tutors: TutorProfile[] }) {
                   <h3 className="truncate font-bold text-slate-900">{tutor.full_name}</h3>
                   <p className="truncate text-xs font-medium text-indigo-600">{tutor.subject}</p>
                   <div className="mt-1 flex items-center gap-2 text-xs">
-                    <span className="inline-flex items-center gap-1 font-semibold text-amber-600">
-                      <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
-                      {tutor.rating.toFixed(1)}
-                    </span>
-                    <span className="text-slate-400">({tutor.reviews_count})</span>
+                    {tutor.reviews_count > 0 ? (
+                      <>
+                        <span className="inline-flex items-center gap-1 font-semibold text-amber-600">
+                          <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
+                          {tutor.rating.toFixed(1)}
+                        </span>
+                        <span className="text-slate-400">({tutor.reviews_count})</span>
+                      </>
+                    ) : (
+                      <span className="rounded-full bg-emerald-50 px-2 py-0.5 font-semibold text-emerald-700">
+                        New Tutor
+                      </span>
+                    )}
                   </div>
                 </div>
               </button>
@@ -187,7 +193,6 @@ export function StudentPortalWorkspace({ tutors }: { tutors: TutorProfile[] }) {
         </div>
       </section>
 
-      {/* Full Profile Modal */}
       {profileModal ? (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-sm"
@@ -205,13 +210,23 @@ export function StudentPortalWorkspace({ tutors }: { tutors: TutorProfile[] }) {
                     alt={profileModal.full_name}
                     className="h-20 w-20 rounded-full object-cover ring-2 ring-indigo-100"
                   />
-                ) : null}
+                ) : (
+                  <div className="flex h-20 w-20 items-center justify-center rounded-full bg-indigo-100 text-xl font-bold text-indigo-700">
+                    {getInitials(profileModal.full_name)}
+                  </div>
+                )}
                 <div>
                   <h3 className="text-xl font-bold text-slate-900">{profileModal.full_name}</h3>
                   <p className="text-sm font-semibold text-indigo-600">{profileModal.subject}</p>
-                  <p className="mt-1 text-xs text-amber-600">
-                    ★ {profileModal.rating.toFixed(1)} ({profileModal.reviews_count} reviews)
-                  </p>
+                  {profileModal.reviews_count > 0 ? (
+                    <p className="mt-1 text-xs text-amber-600">
+                      ★ {profileModal.rating.toFixed(1)} ({profileModal.reviews_count} reviews)
+                    </p>
+                  ) : (
+                    <p className="mt-1 text-xs font-semibold text-emerald-700">
+                      New Tutor · No reviews yet
+                    </p>
+                  )}
                 </div>
               </div>
               <button
@@ -226,7 +241,11 @@ export function StudentPortalWorkspace({ tutors }: { tutors: TutorProfile[] }) {
             <div className="mt-5 grid gap-3 rounded-xl bg-slate-50 p-4 text-xs text-slate-700 sm:grid-cols-2">
               <div className="flex items-center gap-2">
                 <Award className="h-4 w-4 text-indigo-600" />
-                <span>{profileModal.experience_years}+ yrs experience</span>
+                <span>
+                  {profileModal.experience_years > 0
+                    ? `${profileModal.experience_years}+ yrs experience`
+                    : "New instructor"}
+                </span>
               </div>
               <div className="flex items-center gap-2">
                 <Globe className="h-4 w-4 text-indigo-600" />
